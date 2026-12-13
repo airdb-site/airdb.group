@@ -29,7 +29,7 @@ html {
 
 body {
   margin: 0;
-  font-family: "Manrope", sans-serif;
+  font-family: system-ui, sans-serif;
   color: var(--ink);
   background:
     radial-gradient(circle at 12% 12%, rgba(67, 226, 255, 0.12), transparent 22%),
@@ -68,7 +68,7 @@ h1,
 h2,
 h3 {
   margin: 0;
-  font-family: "Source Serif 4", serif;
+  font-family: Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.04em;
   color: var(--ink);

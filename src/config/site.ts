@@ -18,7 +18,7 @@ export const company = {
 
 export const navigation = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "Group" },
+  { href: "/en/about/", label: "Group" },
   { href: "/solutions", label: "Sectors" },
   { href: "/services", label: "AI+ Platform" },
   { href: "/engineering", label: "Engineering" },
@@ -177,8 +177,8 @@ export const footerGroups = [
   {
     title: "Group",
     links: [
-      { href: "/about", label: "About AIRDB" },
-      { href: "/about", label: "Company information" },
+      { href: "/en/about/", label: "About AIRDB" },
+      { href: "/en/about/", label: "Company information" },
       { href: "/contact", label: "Governance & contact" }
     ]
   },

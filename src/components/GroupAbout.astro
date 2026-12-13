@@ -1,0 +1,79 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { homeCopy, type HomeLocale } from "../config/home";
+import { company } from "../config/site";
+import "../styles/home.css";
+
+interface Props { locale: HomeLocale }
+const { locale } = Astro.props;
+const zh = locale === "zh";
+const home = homeCopy[locale];
+const root = zh ? "/" : "/en/";
+const intro = zh
+  ? "AIRDB 将人工智能、数据和工程能力应用于农业、商业与跨境支付。我们与行业伙伴一起，从具体的业务问题出发，探索可行的技术方案。"
+  : "AIRDB Group brings AI, data and engineering to agriculture, commerce and cross-border payments. We work with industry partners to find practical solutions to specific problems.";
+const topics = zh ? [
+  ["农业与环境", "从田间传感器到海洋观测，探索如何用环境数据辅助生产与研究。"],
+  ["商业与支付", "围绕跨境贸易中的订单、付款审批和对账，梳理企业间的协作流程。"],
+  ["数据与工程", "关注数据采集、身份管理和系统可靠性，也为技术公益项目提供支持。"]
+] : [
+  ["Agriculture and environment", "From field sensors to ocean monitoring, we explore how environmental data can inform production and research."],
+  ["Commerce and payments", "We study how trading partners coordinate orders, payment approvals and reconciliation across borders."],
+  ["Data and engineering", "Our work spans data collection, identity management, reliable systems and technology for public good."]
+];
+---
+<BaseLayout
+  title={zh ? "集团概览｜AIRDB Group" : "About AIRDB Group"}
+  description={intro}
+  activePath="/about"
+  homeLocale={locale}
+>
+  <section class="home-hero home-shell overview" aria-labelledby="overview-title">
+    <div>
+      <p class="home-eyebrow">{zh ? "集团概览" : "Group overview"}</p>
+      <h1 id="overview-title">{zh ? "关于 AIRDB 集团" : "About AIRDB Group"}</h1>
+      <p class="home-intro">{intro}</p>
+      <div class="home-actions">
+        <a class="home-button" href={root + "#business"}>{home.explore}<span aria-hidden="true">→</span></a>
+        <a class="home-text-link" href="#inquiries">{home.contact}<span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+    <figure class="home-landscape">
+      <img src="/images/group-home/infrastructure.webp"
+        srcset="/images/group-home/infrastructure-400.webp 400w, /images/group-home/infrastructure.webp 1254w"
+        sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1376px) 46vw, 610px"
+        width="1254" height="1254" alt="" fetchpriority="high" />
+      <figcaption>{zh ? "建筑意象 · AI 生成" : "AI-generated illustration"}</figcaption>
+    </figure>
+  </section>
+  <section class="home-method" aria-labelledby="areas">
+    <div class="home-shell">
+      <h2 id="areas">{zh ? "我们关注的领域" : "Our areas of interest"}</h2>
+      <div class="home-method-grid">
+        {topics.map(([title, body], i) => (
+          <article>
+            <span class="home-number" aria-hidden="true">0{i + 1}</span>
+            <div><h3>{title}</h3><p>{body}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="home-cooperation home-shell" id="inquiries" aria-labelledby="contact-title">
+    <h2 id="contact-title">{zh ? "公司信息与合作咨询" : "Company information and inquiries"}</h2>
+    <p>{zh ? "如需了解公司主体信息或洽谈项目，请在邮件中注明咨询事项或项目背景。" : company.contactNote}</p>
+    <div class="home-cooperation-row">
+      <a class="home-text-link" href={"mailto:" + company.email}>{company.email}<span aria-hidden="true">↗</span></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .overview .home-landscape { aspect-ratio: 1.45; }
+  .overview .home-intro { text-wrap: pretty; }
+  #inquiries { scroll-margin-top: 7rem; }
+  @media (max-width: 760px) {
+    .home-hero.overview { padding-bottom: 36px; }
+    .overview .home-landscape { aspect-ratio: 1.75; }
+  }
+</style>

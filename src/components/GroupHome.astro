@@ -18,11 +18,15 @@ const zh = locale === "zh";
       <div class="home-actions"><a class="home-button" href="#business">{c.explore}<span aria-hidden="true">→</span></a><a class="home-text-link" href="#cooperation">{c.discuss} <span aria-hidden="true">↗</span></a></div>
       <p class="home-warmth">{c.warmth}</p>
     </div>
-    <figure class="home-landscape"><img src="/images/group-home/hero.webp" width="1536" height="1024" alt={c.alt} fetchpriority="high"/><div class="home-contours" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figcaption>{c.vision}</figcaption></figure>
+    <figure class="home-landscape"><img src="/images/group-home/hero.webp"
+      srcset="/images/group-home/hero-480.webp 480w, /images/group-home/hero-800.webp 800w, /images/group-home/hero-1200.webp 1200w, /images/group-home/hero.webp 1536w"
+      sizes="(max-width: 760px) calc(100vw - 40px), (max-width: 1376px) 46vw, 610px" width="1536" height="1024" alt={c.alt} fetchpriority="high"/><div class="home-contours" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><figcaption>{c.vision}</figcaption></figure>
   </section>
   <section id="business" class="home-business home-shell" aria-labelledby="focus-title">
     <p class="home-eyebrow">{c.focusEyebrow}</p><div class="home-section-head"><h2 id="focus-title">{c.focus}</h2><p>{c.boundary}</p></div>
-    <div class="home-business-grid">{c.business.map((b,i)=><article class="home-business-card"><div><span class="home-number">0{i+1}</span><h3>{b.title}</h3><p>{b.body}</p><div class="home-domains">{!b.links.length && <a href={enquire(b.title)}>{zh ? "洽谈农业项目" : "Discuss an agriculture project"} ↗</a>}{b.links.map(l=><a href={`https://${l.domain}/`} aria-label={`${l.domain} — ${l.label}`} title={l.label}>{l.label} · {l.domain}<span aria-hidden="true">↗</span></a>)}</div></div><img src={`/images/group-home/${b.image}.webp`} width="1254" height="1254" alt="" loading="lazy"/></article>)}</div>
+    <div class="home-business-grid">{c.business.map((b,i)=><article class="home-business-card"><div><span class="home-number">0{i+1}</span><h3>{b.title}</h3><p>{b.body}</p><div class="home-domains">{!b.links.length && <a href={enquire(b.title)}>{zh ? "洽谈农业项目" : "Discuss an agriculture project"} ↗</a>}{b.links.map(l=><a href={`https://${l.domain}/`} aria-label={`${l.domain} — ${l.label}`} title={l.label}>{l.label} · {l.domain}<span aria-hidden="true">↗</span></a>)}</div></div><img src={`/images/group-home/${b.image}-200.webp`}
+      srcset={`/images/group-home/${b.image}-400.webp 2x`}
+      decoding="async" width="200" height="200" alt="" loading="lazy"/></article>)}</div>
     <p class="home-status">{c.status}</p><p class="home-status">{c.community} <a href="https://airdb.net/">{zh ? "了解技术公益" : "Explore community work"} ↗</a> · <a href="https://airdb.fund/">{zh ? "查看基金筹备进展" : "Foundation plans"} ↗</a></p>
   </section>
   <section id="method" class="home-method" aria-labelledby="method-title"><div class="home-shell"><p class="home-eyebrow">{c.methodEyebrow}</p><h2 id="method-title">{c.method}</h2><div class="home-method-grid">{c.methods.map((m,i)=><article><span class="home-number">0{i+1}</span><div><h3>{m.title}</h3><p>{m.body}</p></div></article>)}</div></div></section>

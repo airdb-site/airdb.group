@@ -20,7 +20,14 @@ const {
 } = Astro.props;
 const home = homeLocale ? homeCopy[homeLocale] : undefined;
 const homePath = homeLocale === "en" ? "/en/" : "/";
-const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((href, i) => ({ href, label: home.nav[i] })) : [];
+const isAbout = activePath === "/about" && !!home;
+const zhPath = isAbout ? "/about/" : "/";
+const enPath = isAbout ? "/en/about/" : "/en/";
+const aboutPath = homePath + "about/";
+const section = (id: string) => (isAbout ? homePath : "") + "#" + id;
+const homeNav = home ? [aboutPath, section("business"), section("method"), section("cooperation")]
+  .map((href, i) => ({ href, label: home.nav[i] })) : [];
+const currentPath = isAbout ? aboutPath : activePath;
 ---
 
 <!doctype html>
@@ -31,27 +38,32 @@ const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((h
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#103e35" />
+    <meta property="og:site_name" content={company.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:image" content={new URL(isAbout ? "/images/group-home/infrastructure.webp" : "/images/group-home/hero.webp", Astro.site)} />
+    <meta property="og:image:alt" content={isAbout ? (homeLocale === "zh" ? "光影中的建筑长廊" : "Sunlit architectural arcade") : (home?.alt ?? homeCopy.en.alt)} />
+    <meta name="twitter:card" content="summary_large_image" />
     {home && <>
-      <link rel="alternate" hreflang="zh-CN" href="https://airdb.group/" />
-      <link rel="alternate" hreflang="en" href="https://airdb.group/en/" />
-      <link rel="alternate" hreflang="x-default" href="https://airdb.group/" />
-      <meta property="og:title" content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:type" content="website" />
-      <meta property="og:url" content={`https://airdb.group${homePath}`} />
+      <link rel="alternate" hreflang="zh-CN" href={new URL(zhPath, Astro.site)} />
+      <link rel="alternate" hreflang="en" href={new URL(enPath, Astro.site)} />
+      <link rel="alternate" hreflang="x-default" href={new URL(zhPath, Astro.site)} />
       <meta property="og:locale" content={homeLocale === "zh" ? "zh_CN" : "en_US"} />
-      <meta property="og:image" content="https://airdb.group/images/group-home/hero.webp" />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={title} />
-      <meta name="twitter:description" content={description} />
+      <script type="application/ld+json" set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://airdb.group/#organization",
+        name: company.name,
+        url: Astro.site,
+        email: company.email,
+        description
+      })} />
     </>}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:wght@600;700&display=swap"
-      rel="stylesheet"
-    />
   </head>
   <body class:list={[home && "group-home", homeLocale && `home-${homeLocale}`]}>
     <a class="skip-link" href="#main-content">{home?.skip ?? "Skip to content"}</a>
@@ -79,10 +91,10 @@ const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((h
             (home ? homeNav : navigation).map((item) => (
               <a
                 href={item.href}
-                aria-current={activePath === item.href ? "page" : undefined}
+                aria-current={currentPath === item.href ? "page" : undefined}
                 class:list={[
                   "nav-link",
-                  activePath === item.href && "is-active"
+                  currentPath === item.href && "is-active"
                 ]}
               >
                 {item.label}
@@ -90,13 +102,13 @@ const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((h
             ))
           }
         </nav>
-        {home && <div class="home-header-actions"><nav class="home-language" aria-label={home.language}><a href="/" lang="zh-CN" hreflang="zh-CN" aria-current={homeLocale === "zh" ? "page" : undefined}>中文</a><span aria-hidden="true">/</span><a href="/en/" lang="en" hreflang="en" aria-current={homeLocale === "en" ? "page" : undefined}>EN</a></nav><a class="home-header-contact" href="#cooperation">{home.contact}</a></div>}
+        {home && <div class="home-header-actions"><nav class="home-language" aria-label={home.language}><a href={zhPath} lang="zh-CN" hreflang="zh-CN" aria-current={homeLocale === "zh" ? "page" : undefined}>中文</a><span aria-hidden="true">/</span><a href={enPath} lang="en" hreflang="en" aria-current={homeLocale === "en" ? "page" : undefined}>EN</a></nav><a class="home-header-contact" href={isAbout ? "#inquiries" : "#cooperation"}>{home.contact}</a></div>}
       </div>
     </header>
     <main id="main-content" tabindex={home ? -1 : undefined}>
       <slot />
     </main>
-    {home ? <footer class="home-footer home-shell"><div class="home-footer-top"><a class="home-footer-brand" href={homePath}>AIRDB <span>Group</span></a><p>{home.warmth}</p><a href={`mailto:${company.email}`}>{company.email}</a></div><nav aria-label={homeLocale === "zh" ? "公司与资源" : "Company and resources"}>{["/about","/contact","/solutions","/services","/engineering"].map((href,i)=><a href={href}>{home.footer[i]}</a>)}</nav><div class="home-footer-bottom"><span>© 2026 Airdb, airdb.group</span><p>{home.footerNote}</p></div></footer> : (
+    {home ? <footer class="home-footer home-shell"><div class="home-footer-top"><a class="home-footer-brand" href={homePath}>AIRDB <span>Group</span></a><p>{home.warmth}</p><a href={`mailto:${company.email}`}>{company.email}</a></div><nav aria-label={homeLocale === "zh" ? "公司与资源" : "Company and resources"}>{[aboutPath,"/contact","/solutions","/services","/engineering"].map((href,i)=><a href={href}>{home.footer[i]}</a>)}</nav><div class="home-footer-bottom"><span>© 2026 Airdb, airdb.group</span><p>{home.footerNote}</p></div></footer> : (
     <footer class="site-footer">
       <div class="shell footer-grid">
         <div class="footer-brand">
@@ -143,9 +155,7 @@ const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((h
           navToggle.setAttribute("aria-expanded", String(!isOpen));
         });
 
-        if (document.body.classList.contains('group-home')) {
-          document.querySelectorAll('.site-nav a').forEach((link) => link.addEventListener('click', closeNav));
-        }
+        navRoot.querySelectorAll(".site-nav a").forEach((link) => link.addEventListener("click", closeNav));
         narrow.addEventListener('change', syncNav);
         document.addEventListener('keydown', (event) => {
           if (event.key === 'Escape' && navRoot.dataset.mobileNavOpen === 'true') {
