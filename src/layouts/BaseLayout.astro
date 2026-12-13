@@ -90,7 +90,7 @@ const homeNav = home ? ["/about", "#business", "#method", "#cooperation"].map((h
             ))
           }
         </nav>
-        {home && <div class="home-header-actions"><nav class="home-language" aria-label={home.language}><a href="/" lang="zh-CN" hreflang="zh-CN" aria-current={homeLocale === "zh" ? "page" : undefined}>中文</a><span aria-hidden="true">/</span><a href="/en/" lang="en" hreflang="en" aria-current={homeLocale === "en" ? "page" : undefined}>EN</a></nav><a class="home-header-contact" href="/contact">{home.contact}</a></div>}
+        {home && <div class="home-header-actions"><nav class="home-language" aria-label={home.language}><a href="/" lang="zh-CN" hreflang="zh-CN" aria-current={homeLocale === "zh" ? "page" : undefined}>中文</a><span aria-hidden="true">/</span><a href="/en/" lang="en" hreflang="en" aria-current={homeLocale === "en" ? "page" : undefined}>EN</a></nav><a class="home-header-contact" href="#cooperation">{home.contact}</a></div>}
       </div>
     </header>
     <main id="main-content" tabindex={home ? -1 : undefined}>

@@ -10,3 +10,7 @@
 
 /* Without JS the expanded navigation stays in flow and cannot cover anchor targets. */
 .group-home .site-header:has(.nav-shell:not([data-mobile-nav-open])){position:static}
+
+.group-home .home-domains a { white-space: normal; overflow-wrap: anywhere; }
+.group-home .home-status a { text-decoration: underline; text-underline-offset: .2em; }
+.group-home :is(#business, #method, #cooperation) { scroll-margin-top: 7rem; }
